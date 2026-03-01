@@ -1,14 +1,22 @@
-import { Component } from '@angular/core';
-import { HeaderComponent } from "../../core/header/header.component";
-import { RouterOutlet } from "@angular/router";
-import { FooterComponent } from "../../core/footer/footer.component";
+import { Component, inject } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MatListModule } from '@angular/material/list';
+import { SessionComponent } from '../session/session.component';
 
 @Component({
   selector: 'app-home',
-  imports: [HeaderComponent, RouterOutlet, FooterComponent],
+  imports: [MatListModule],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  styleUrl: './home.component.scss',
 })
 export class HomeComponent {
+  readonly dialog = inject(MatDialog);
 
+  openDialog(): void {
+    const dialogRef = this.dialog.open(SessionComponent, {
+    width: '30rem',
+    maxHeight: '80vh',
+    autoFocus: false
+  });
+  }
 }

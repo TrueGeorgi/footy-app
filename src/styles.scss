@@ -19,3 +19,13 @@ html, body {
   justify-content: center; /* horizontal center */
   align-items: center;     /* vertical center */
 }
+
+// - Angular Material
+
+// -- Date Picker
+.mat-datepicker-content {
+  background-color: white !important; /* or your preferred color */
+  color: black !important; /* text color */
+  border-radius: 4px !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
+}

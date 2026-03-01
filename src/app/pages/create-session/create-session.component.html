@@ -1,0 +1,12 @@
+<div class="create-session-container">
+  <mat-form-field class="date-picker">
+    <mat-label>Choose a date</mat-label>
+    <input matInput [matDatepicker]="picker" #dateInput />
+    <mat-hint>MM/DD/YYYY</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+  <div class="btn-container">
+    <app-button (click)="create(dateInput.value)">Create a session</app-button>
+  </div>
+</div>

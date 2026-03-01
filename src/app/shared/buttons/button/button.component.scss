@@ -1,0 +1,39 @@
+:host {
+  display: inline-block;
+}
+
+.btn {
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  color: #111;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 160ms ease;
+
+  /* hover */
+  &:hover {
+    background: #f7f7f7;
+    border-color: #d4d4d4;
+  }
+
+  /* click */
+  &:active {
+    transform: scale(0.98);
+  }
+
+  /* focus */
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* disabled */
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
