@@ -1,1 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
+/* Make full height possible */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Main layout container */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Middle content area */
+.content {
+  flex: 1;                 /* takes remaining space */
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+}
