@@ -1,7 +1,11 @@
 <mat-list role="list">
   <h3>Open Session:</h3>
-  <mat-list-item role="listitem">Item 1</mat-list-item>
-  <mat-list-item role="listitem">Item 2</mat-list-item>
-  <mat-list-item role="listitem">Item 3</mat-list-item>
+  @for (session of sessions(); track $index) {
+    <mat-list-item role="listitem">
+      <span class="session-name">
+        {{ session.date | date: "dd/MM/yyyy" }}
+      </span>
+      <app-button (click)="openDialog()">Open session</app-button>
+    </mat-list-item>
+  }
 </mat-list>
-<div (click)="openDialog()">open session</div>

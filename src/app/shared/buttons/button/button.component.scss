@@ -14,26 +14,12 @@
   cursor: pointer;
   transition: all 160ms ease;
 
-  /* hover */
   &:hover {
     background: #f7f7f7;
     border-color: #d4d4d4;
   }
 
-  /* click */
   &:active {
     transform: scale(0.98);
-  }
-
-  /* focus */
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
-  }
-
-  /* disabled */
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
   }
 }
