@@ -14,6 +14,9 @@ import { AuthService } from '../../../services/auth.service';
 import { NgIf } from '@angular/common';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoginDialogComponent } from '../login-dialog/login-dialog.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { FirebaseErrorHandlingService } from '../../../services/firebase/firebase-error-handling.service';
 
 function passwordMatchValidator(
   control: AbstractControl,
@@ -34,6 +37,7 @@ function passwordMatchValidator(
     ReactiveFormsModule,
     MatButtonModule,
     NgIf,
+    MatSnackBarModule,
   ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',
@@ -41,11 +45,14 @@ function passwordMatchValidator(
 export class RegisterComponent {
   readonly fb = inject(FormBuilder);
   readonly authService = inject(AuthService);
+  readonly firebaseErrorHandlingService = inject(FirebaseErrorHandlingService);
   readonly dialog = inject(MatDialog);
   readonly dialogRef = inject(MatDialogRef<RegisterComponent>);
+  readonly snackBar = inject(MatSnackBar);
 
   hidePassword = true;
   hideConfirm = true;
+  isLoading = false;
 
   form = this.fb.group({
     displayName: ['', [Validators.required, Validators.minLength(2)]],
@@ -80,22 +87,49 @@ export class RegisterComponent {
     }
 
     const { email, password } = this.form.getRawValue();
+    this.isLoading = true;
+
     this.authService.register(email!, password!).subscribe({
       next: (result) => {
-        console.log('Registration successful:', result);
+        this.snackBar.open(
+          'Registration successful! You are now logged in.',
+          'Close',
+          {
+            duration: 5000,
+            panelClass: ['snack-success'],
+          },
+        );
         this.dialogRef.close();
       },
+      error: (error) => {
+        const errorMessage: string =
+          this.firebaseErrorHandlingService.getAuthErrorMessage(error);
+        this.snackBar.open(errorMessage, 'Close', {
+          duration: 5000,
+          panelClass: ['snack-error'],
+        });
+      }, complete: () => {
+        this.isLoading = false;
+      }
     });
   }
 
   registerWithGoogle() {
     this.authService.loginWithGoogle().subscribe({
       next: (result) => {
-        console.log('Google sign-up successful:', result);
+        this.snackBar.open('Registered and logged in with Google ✓', 'Close', {
+          duration: 5000,
+          panelClass: ['snack-success'],
+        });
         this.dialogRef.close();
       },
       error: (error) => {
-        console.error('Google sign-up failed:', error);
+        const errorMessage: string =
+          this.firebaseErrorHandlingService.getAuthErrorMessage(error);
+        this.snackBar.open(errorMessage, 'Close', {
+          duration: 5000,
+          panelClass: ['snack-error'],
+        });
       },
     });
   }

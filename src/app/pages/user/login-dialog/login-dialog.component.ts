@@ -8,6 +8,11 @@ import { AuthService } from '../../../services/auth.service';
 import { NgIf } from '@angular/common';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { RegisterComponent } from '../register/register.component';
+import { ForgotPasswordComponent } from '../forgot-password/forgot-password.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { FirebaseErrorHandlingService } from '../../../services/firebase/firebase-error-handling.service';
+
 @Component({
   selector: 'app-login-dialog',
   imports: [
@@ -17,6 +22,7 @@ import { RegisterComponent } from '../register/register.component';
     ReactiveFormsModule,
     MatButtonModule,
     NgIf,
+    MatSnackBarModule,
   ],
   templateUrl: './login-dialog.component.html',
   styleUrl: './login-dialog.component.scss',
@@ -24,10 +30,13 @@ import { RegisterComponent } from '../register/register.component';
 export class LoginDialogComponent {
   readonly fb = inject(FormBuilder);
   readonly authService = inject(AuthService);
+  readonly firebaseErrorHandlingService = inject(FirebaseErrorHandlingService);
   readonly dialog = inject(MatDialog);
   readonly dialogRef = inject(MatDialogRef<LoginDialogComponent>);
+  readonly snackBar = inject(MatSnackBar);
 
   hidePassword = true;
+  isLoading = false;
 
   form = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -48,35 +57,59 @@ export class LoginDialogComponent {
     return this.form.get('password');
   }
 
-onSubmit() {
-  if (this.form.valid) {
-    const { email, password } = this.form.getRawValue();
-    
-    this.authService.login(email!, password!).subscribe({
-      next: (result) => {
-        console.log('Login successful:', result);
-        this.dialogRef.close();
-      },
-    });
+  onSubmit() {
+    if (this.form.valid) {
+      const { email, password } = this.form.getRawValue();
+      this.isLoading = true;
+
+      this.authService.login(email!, password!).subscribe({
+        next: (result) => {
+          this.snackBar.open('Logged in successfully!', 'Close', {
+            duration: 5000,
+            panelClass: ['snack-success'],
+          });
+          this.dialogRef.close();
+        },
+        error: (error) => {
+          const errorMessage: string =
+            this.firebaseErrorHandlingService.getAuthErrorMessage(error);
+
+          this.snackBar.open(errorMessage, 'Close', {
+            duration: 5000,
+            panelClass: ['snack-error'],
+          });
+        },
+        complete: () => {
+          this.isLoading = false;
+        },
+      });
+    }
   }
-}
 
   protected loginWithGmail() {
     this.authService.loginWithGoogle().subscribe({
       next: (result) => {
-        console.log('Login successful:', result);
+        this.snackBar.open('Logged in with Google ✓', 'Close', {
+          duration: 5000,
+          panelClass: ['snack-success'],
+        });
         this.dialogRef.close();
       },
       error: (error) => {
-        console.error('Login failed:', error);
+        const errorMessage: string =
+          this.firebaseErrorHandlingService.getAuthErrorMessage(error);
+
+        this.snackBar.open(errorMessage, 'Close', {
+          duration: 5000,
+          panelClass: ['snack-error'],
+        });
       },
     });
   }
 
   openRegister() {
-
     this.dialogRef.close();
-    
+
     const dialogRef = this.dialog.open(RegisterComponent, {
       width: '30rem',
       height: '65vh',
@@ -85,6 +118,11 @@ onSubmit() {
   }
 
   openForgotPassword() {
-    // TODO: open ForgotPasswordDialogComponent
+    this.dialogRef.close();
+    this.dialog.open(ForgotPasswordComponent, {
+      width: '30rem',
+      height: '30vh',
+      autoFocus: false,
+    });
   }
 }

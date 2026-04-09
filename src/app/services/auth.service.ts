@@ -7,6 +7,7 @@ import {
   signInWithPopup,
   signOut,
   onAuthStateChanged,
+  sendPasswordResetEmail,
 } from 'firebase/auth';
 import { from, map, Observable } from 'rxjs';
 
@@ -44,5 +45,9 @@ export class AuthService {
 
   logout() {
     return from(signOut(auth));
+  }
+
+  resetPassword(email: string) {
+    return from(sendPasswordResetEmail(auth, email));
   }
 }

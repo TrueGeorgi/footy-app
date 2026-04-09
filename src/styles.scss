@@ -1,5 +1,17 @@
 @import '@angular/material/prebuilt-themes/indigo-pink.css';
 
+.snack-success {
+  --mdc-snackbar-container-color: #22c55e;
+  --mdc-snackbar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #fff;
+}
+
+.snack-error {
+  --mdc-snackbar-container-color: #ef4444;
+  --mdc-snackbar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #fff;
+}
+
 /* You can add global styles to this file, and also import other style files */
 /* Make full height possible */
 html, body {
