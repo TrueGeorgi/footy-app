@@ -18,7 +18,7 @@ export class HeaderComponent {
   openDialog(path: string) {
     const dialogRef = this.dialog.open(LoginDialogComponent, {
       width: '30rem',
-      height: '50vh',
+      height: '65vh',
       autoFocus: false,
     });    
   }

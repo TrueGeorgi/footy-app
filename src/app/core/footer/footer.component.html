@@ -1,4 +1,7 @@
 <footer>
   <button (click)="navTo('home')">Home</button>
   <button (click)="navTo('admin')">admin</button>
+  @if (authService.isLoggedIn$ | async) {
+    <button (click)="authService.logout()">logout</button>
+  }
 </footer>

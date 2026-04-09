@@ -1,0 +1,80 @@
+<div class="dialog-wrapper">
+  <h2>REGISTER</h2>
+  <div class="form-field-container">
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      class="form-field-container"
+    >
+      <!-- DISPLAY NAME -->
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Full name</mat-label>
+        <input matInput formControlName="displayName" placeholder="Jane Doe" />
+        <mat-error
+          *ngIf="displayName?.touched && displayName?.hasError('required')"
+        >
+          Name is required
+        </mat-error>
+        <mat-error
+          *ngIf="displayName?.touched && displayName?.hasError('minlength')"
+        >
+          Minimum 2 characters
+        </mat-error>
+      </mat-form-field>
+
+      <!-- EMAIL -->
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>E-mail</mat-label>
+        <input matInput formControlName="email" placeholder="pat@example.com" />
+        <mat-error *ngIf="email?.touched && email?.hasError('required')">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf="email?.touched && email?.hasError('email')">
+          Please enter a valid email
+        </mat-error>
+      </mat-form-field>
+
+      <!-- PASSWORD -->
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          formControlName="password"
+          [type]="hidePassword ? 'password' : 'text'"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hidePassword = !hidePassword"
+        >
+          <mat-icon>{{
+            hidePassword ? "visibility_off" : "visibility"
+          }}</mat-icon>
+        </button>
+        <mat-error *ngIf="password?.touched && password?.hasError('required')">
+          Password is required
+        </mat-error>
+        <mat-error *ngIf="password?.touched && password?.hasError('minlength')">
+          Minimum 8 characters
+        </mat-error>
+        <mat-error *ngIf="password?.touched && password?.hasError('pattern')">
+          Must include uppercase, lowercase and number
+        </mat-error>
+      </mat-form-field>
+
+      <!-- ACTIONS -->
+      <div class="actions">
+        <button mat-stroked-button type="button" (click)="registerWithGoogle()">
+          <i class="fab fa-google"></i> Continue with Google
+        </button>
+        <button mat-raised-button color="primary" type="submit">
+          Create account
+        </button>
+        <button mat-stroked-button type="button" (click)="openLogin()">
+          Already have an account? Login
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

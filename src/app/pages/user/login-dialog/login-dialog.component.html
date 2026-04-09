@@ -1,4 +1,5 @@
 <div class="dialog-wrapper">
+  <h2>LOGIN</h2>
   <div class="form-field-container">
     <form
       [formGroup]="form"
@@ -6,11 +7,9 @@
       class="form-field-container"
     >
       <!-- EMAIL -->
-      <mat-form-field appearance="outline">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>E-mail</mat-label>
         <input matInput formControlName="email" placeholder="pat@example.com" />
-
-        <mat-hint>Enter a valid email address</mat-hint>
 
         <mat-error *ngIf="email?.touched && email?.hasError('required')">
           Email is required
@@ -22,7 +21,7 @@
       </mat-form-field>
 
       <!-- PASSWORD -->
-      <mat-form-field appearance="outline">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Password</mat-label>
 
         <input
@@ -42,8 +41,6 @@
           }}</mat-icon>
         </button>
 
-        <mat-hint> Min 8 chars, 1 uppercase, 1 lowercase, 1 number </mat-hint>
-
         <mat-error *ngIf="password?.touched && password?.hasError('required')">
           Password is required
         </mat-error>
@@ -59,15 +56,23 @@
 
       <!-- ACTIONS -->
       <div class="actions">
-        <button mat-button type="button">Forgot password?</button>
-
-        <button mat-stroked-button type="button">
-          <i class="fab fa-google"></i> Login with Google
+        <button mat-stroked-button type="button" (click)="loginWithGmail()">
+          <i class="fab fa-google"></i> Continue with Google
         </button>
 
         <button mat-raised-button color="primary" type="submit">Login</button>
+        <button
+          mat-button
+          type="button"
+          class="forgot-password-btn"
+          (click)="openForgotPassword()"
+        >
+          Forgot password?
+        </button>
 
-        <button mat-button type="button">Register</button>
+        <button mat-stroked-button type="button" (click)="openRegister()">
+          Register
+        </button>
       </div>
     </form>
   </div>

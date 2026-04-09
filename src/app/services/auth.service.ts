@@ -6,14 +6,28 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
+  onAuthStateChanged,
 } from 'firebase/auth';
-import { from } from 'rxjs';
+import { from, map, Observable } from 'rxjs';
+
+export class User {}
+
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  constructor() {}
+  user$: Observable<User | null>;
+  isLoggedIn$: Observable<boolean>;
 
+  constructor() {
+    this.user$ = new Observable((subscriber) => {
+      onAuthStateChanged(auth, (user) => {
+        subscriber.next(user);
+      });
+    });
+
+    this.isLoggedIn$ = this.user$.pipe(map((user) => user !== null));
+  }
 
   login(email: string, password: string) {
     return from(signInWithEmailAndPassword(auth, email, password));
