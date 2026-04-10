@@ -1,7 +1,6 @@
 <footer>
-  <button (click)="navTo('home')">Home</button>
-  <button (click)="navTo('admin')">admin</button>
-  @if (authService.isLoggedIn$ | async) {
-    <button (click)="authService.logout()">logout</button>
-  }
+  <mat-icon class="account-icon" (click)="navTo('home')">home</mat-icon>
+  <mat-icon class="account-icon" (click)="navTo('admin')">admin_panel_settings</mat-icon>
+  <mat-icon class="account-icon" (click)="navTo('profile')">account_circle</mat-icon>
+  <mat-icon class="account-icon" (click)="navTo('privacy')">info</mat-icon>
 </footer>

@@ -44,14 +44,6 @@
         <mat-error *ngIf="password?.touched && password?.hasError('required')">
           Password is required
         </mat-error>
-
-        <mat-error *ngIf="password?.touched && password?.hasError('minlength')">
-          Minimum 8 characters
-        </mat-error>
-
-        <mat-error *ngIf="password?.touched && password?.hasError('pattern')">
-          Must include uppercase, lowercase and number
-        </mat-error>
       </mat-form-field>
 
       <!-- ACTIONS -->

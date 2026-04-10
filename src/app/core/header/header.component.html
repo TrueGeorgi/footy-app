@@ -1,5 +1,14 @@
 <header>
-  <mat-icon class="menu-btn">menu</mat-icon>
+  <!-- <mat-icon class="account-icon" (click)="openDialog('suggest')">emoji_objects</mat-icon> -->
+  <span></span>
   <h1>Footy Kautz</h1>
-  <mat-icon class="account-icon" (click)="openDialog('login')">account_circle</mat-icon>
+  @if (authService.isLoggedIn$ | async) {
+    <mat-icon class="account-icon" (click)="openDialog('logout')"
+      >logout</mat-icon
+    >
+  } @else {
+    <mat-icon class="account-icon" (click)="openDialog('login')"
+      >login</mat-icon
+    >
+  }
 </header>

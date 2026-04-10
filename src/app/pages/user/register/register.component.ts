@@ -22,7 +22,6 @@ function passwordMatchValidator(
   control: AbstractControl,
 ): ValidationErrors | null {
   const password = control.get('password')?.value;
-  const confirm = control.get('confirmPassword')?.value;
   return password && confirm && password !== confirm
     ? { passwordMismatch: true }
     : null;
@@ -51,7 +50,6 @@ export class RegisterComponent {
   readonly snackBar = inject(MatSnackBar);
 
   hidePassword = true;
-  hideConfirm = true;
   isLoading = false;
 
   form = this.fb.group({
@@ -76,9 +74,7 @@ export class RegisterComponent {
   get password() {
     return this.form.get('password');
   }
-  get confirmPassword() {
-    return this.form.get('confirmPassword');
-  }
+
 
   onSubmit() {
     if (this.form.invalid) {

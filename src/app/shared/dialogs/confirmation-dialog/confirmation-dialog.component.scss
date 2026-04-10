@@ -1,0 +1,34 @@
+.confirmation-dialog {
+  min-width: 320px;
+  max-width: 480px;
+
+  [mat-dialog-title] {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  mat-dialog-content {
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  mat-dialog-actions {
+    gap: 8px;
+    padding-bottom: 16px;
+  }
+}
+
+// warn-btn ensures the border + text go red even on stroked variant
+.warn-btn {
+  --mdc-outlined-button-label-text-color: var(--mat-warn-color, #f44336);
+  --mdc-outlined-button-outline-color: var(--mat-warn-color, #f44336);
+
+  &:hover {
+    background-color: rgba(244, 67, 54, 0.06);
+  }
+}

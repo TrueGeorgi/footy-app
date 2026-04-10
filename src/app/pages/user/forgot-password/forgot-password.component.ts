@@ -30,8 +30,6 @@ export class ForgotPasswordComponent {
   readonly dialogRef = inject(MatDialogRef<ForgotPasswordComponent>);
   readonly snackBar = inject(MatSnackBar);
 
-  submitted = false;
-  errorMessage = '';
   isLoading = false;
 
 

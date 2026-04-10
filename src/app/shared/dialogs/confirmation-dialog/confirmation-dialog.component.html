@@ -1,0 +1,25 @@
+<div class="confirmation-dialog">
+
+  <h2 mat-dialog-title>{{ data.title }}</h2>
+
+  <mat-dialog-content>
+    <p>{{ data.message }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button type="button" (click)="cancel()">
+      {{ data.cancelLabel ?? 'Cancel' }}
+    </button>
+
+    <button
+      mat-stroked-button
+      type="button"
+      [color]="data.warning ? 'warn' : ''"
+      [class.warn-btn]="data.warning"
+      (click)="confirm()"
+    >
+      {{ data.confirmLabel ?? 'Confirm' }}
+    </button>
+  </mat-dialog-actions>
+
+</div>

@@ -1,0 +1,111 @@
+<div class="privacy-page">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-badge">
+      <mat-icon>shield</mat-icon>
+      <span>Privacy & Data</span>
+    </div>
+    <h1 class="hero-title">Your data, <em>explained plainly.</em></h1>
+    <p class="hero-sub">
+      No legal walls of text. Just a straight answer to the question:<br>
+      <strong>what do I know about you, and where does it live?</strong>
+    </p>
+  </header>
+
+  <!-- Cards -->
+  <main class="cards">
+
+    <!-- Card 1 -->
+    <mat-card class="info-card" appearance="outlined">
+      <mat-card-header>
+        <div class="card-icon-wrap accent-blue">
+          <mat-icon>person_outline</mat-icon>
+        </div>
+        <mat-card-title>What I collect</mat-card-title>
+        <mat-card-subtitle>Just the basics — nothing sneaky</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>
+          When you create an account I store your <strong>email address</strong> and,
+          if you choose to provide it, your <strong>display name</strong>. That's it.
+          I don't ask for a phone number, address, or payment details.
+        </p>
+        <ul class="data-list">
+          <li>
+            <mat-icon class="list-icon">mail_outline</mat-icon>
+            <span>Email address — used to identify your account and send password resets</span>
+          </li>
+          <li>
+            <mat-icon class="list-icon">badge</mat-icon>
+            <span>Display name — only if you fill it in during registration</span>
+          </li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Card 2 -->
+    <mat-card class="info-card" appearance="outlined">
+      <mat-card-header>
+        <div class="card-icon-wrap accent-orange">
+          <mat-icon>storage</mat-icon>
+        </div>
+        <mat-card-title>How Firebase stores it</mat-card-title>
+        <mat-card-subtitle>Google's infrastructure, not my own servers</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>
+          Your account data lives in <strong>Firebase Authentication</strong>, a service run by Google.
+          This means your credentials are stored on Google's secure, encrypted servers —
+          I never see or touch your password in plain text.
+        </p>
+        <p>
+          Firebase handles the heavy lifting: encrypted storage, secure token management,
+          and session handling. You can read more about Firebase's own security practices
+          at <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a>.
+        </p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Card 3 -->
+    <mat-card class="info-card" appearance="outlined">
+      <mat-card-header>
+        <div class="card-icon-wrap accent-green">
+          <mat-icon>login</mat-icon>
+        </div>
+        <mat-card-title>Signing in with Google</mat-card-title>
+        <mat-card-subtitle>What gets shared when you use "Continue with Google"</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>
+          If you choose to sign in with Google, Firebase receives a token from Google
+          confirming your identity. From that token I only read and store your
+          <strong>email address</strong> and <strong>display name</strong> — the same two
+          fields as a regular account.
+        </p>
+        <p>
+          I do <em>not</em> get access to your Google Drive, Gmail, contacts, or anything
+          else in your Google account. The login is purely used to verify who you are.
+        </p>
+        <ul class="data-list">
+          <li>
+            <mat-icon class="list-icon ok">check_circle_outline</mat-icon>
+            <span>I receive: your email & display name</span>
+          </li>
+          <li>
+            <mat-icon class="list-icon no">cancel</mat-icon>
+            <span>I do NOT receive: Gmail, Drive, contacts, or any other Google data</span>
+          </li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+
+  </main>
+
+  <!-- Footer note -->
+  <footer class="page-footer">
+    <mat-icon>favorite_border</mat-icon>
+    <p>Questions? Reach out anytime — I'm happy to explain anything in more detail.</p>
+  </footer>
+
+</div>

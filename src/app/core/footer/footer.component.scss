@@ -3,4 +3,12 @@ footer {
   color: white;
   padding: 1rem;
   text-align: center;
+  display: flex;
+  justify-content: space-around;
+}
+
+.account-icon {
+  padding: 3px;
+  font-size: 25px;
+  cursor: pointer;
 }
