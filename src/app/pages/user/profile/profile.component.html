@@ -1,1 +1,7 @@
-<p>profile works!</p>
+<mat-form-field>
+  <mat-label>Display Name</mat-label>
+  <input matInput placeholder="Enter your display name" [formControl]="displayName">
+</mat-form-field>
+
+<button (click)="save()">Save</button>
+<button (click)="getUserInfo()">Get User Info</button>

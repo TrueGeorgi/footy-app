@@ -11,7 +11,9 @@ import {
 } from 'firebase/auth';
 import { from, map, Observable } from 'rxjs';
 
-export class User {}
+export class User {
+  uid: any;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -21,10 +23,8 @@ export class AuthService {
   isLoggedIn$: Observable<boolean>;
 
   constructor() {
-    this.user$ = new Observable((subscriber) => {
-      onAuthStateChanged(auth, (user) => {
-        subscriber.next(user);
-      });
+    this.user$ = new Observable<User | null>((subscriber) => {
+      return onAuthStateChanged(auth, subscriber);
     });
 
     this.isLoggedIn$ = this.user$.pipe(map((user) => user !== null));
